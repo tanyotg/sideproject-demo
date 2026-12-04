@@ -1,0 +1,101 @@
+<!DOCTYPE html lang="zh-Hant">
+<html>
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<style>
+		body {
+			margin: 0;
+			padding: 0;
+		}
+
+		h2,
+		p {
+			margin: 10px;
+		}
+
+		ul {
+			list-style-type: none;
+			margin: 0;
+			padding: 0;
+			overflow: hidden;
+			background-color: #333333;
+		}
+
+		ul li {
+			float: left;
+		}
+
+		ul li a {
+			display: block;
+			color: white;
+			text-align: center;
+			padding: 14px 16px;
+			text-decoration: none;
+			cursor: pointer;
+			/* 讓滑鼠移過去顯示手指圖示 */
+		}
+
+		ul li a:hover {
+			background-color: #111111;
+		}
+
+		/* 新增：預設隱藏所有頁面內容 */
+		.page-content {
+			display: none;
+			padding: 10px;
+		}
+
+		/* 新增：只有加上 active 的區塊會顯示 */
+		.page-content.active {
+			display: block;
+		}
+	</style>
+</head>
+
+<body>
+
+	<!-- 選單：點擊時呼叫 showPage() 並傳入對應的區塊 id -->
+	<ul>
+		<li><a onclick="showPage('home')">Home</a></li>
+		<li><a onclick="showPage('news')">News</a></li>
+		<li><a onclick="showPage('contact')">Contact</a></li>
+		<li><a onclick="showPage('about')">About</a></li>
+	</ul>
+
+	<!-- 各分頁內容區塊 -->
+	<div id="home" class="page-content active">
+		<h2>Home</h2>
+		<p>這裡是首頁的內容。</p>
+	</div>
+
+	<div id="news" class="page-content">
+		<h2>News</h2>
+		<p>這裡是最新消息的內容。</p>
+	</div>
+
+	<div id="contact" class="page-content">
+		<h2>Contact</h2>
+		<p>這裡是聯絡我們的內容。</p>
+	</div>
+
+	<div id="about" class="page-content">
+		<h2>About</h2>
+		<p>這裡是關於我們的內容。</p>
+	</div>
+
+	<script>
+		function showPage(pageId) {
+			// 1. 取得所有內容區塊，並全部移除 active（隱藏起來）
+			const pages = document.querySelectorAll('.page-content');
+			pages.forEach(page => page.classList.remove('active'));
+
+			// 2. 將目標區塊加上 active（顯示出來）
+			document.getElementById(pageId).classList.add('active');
+		}
+	</script>
+
+</body>
+
+</html>
