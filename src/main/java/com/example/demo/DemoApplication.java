@@ -14,8 +14,8 @@ public class DemoApplication {
 		SpringApplication.run(DemoApplication.class, args);
 	}
 
-	@GetMapping("/hello")
-	public String hello() {
+	@GetMapping("/helloo")
+	public String helloo() {
 		return "testingtesting";
 	}
 
